@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GEO Audit Tool</title>
+</head>
+<body>
+
+    <h2>🌐 GEO Audit Tool</h2>
+
+    <input type="text" id="url" placeholder="Enter website URL" size="50"/>
+    <button onclick="audit()">Audit</button>
+
+    <h3>Result:</h3>
+    <pre id="result"></pre>
+
+    <script>
+        async function audit() {
+            const url = document.getElementById("url").value;
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/geo-audit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+
+                document.getElementById("result").innerText =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("result").innerText =
+                    "Error: " + error;
+            }
+        }
+    </script>
+
+</body>
+</html>
